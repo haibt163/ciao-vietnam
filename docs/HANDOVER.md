@@ -1,9 +1,20 @@
 # Ciao Vietnam — Handover
 
-**As of 22 November 2026.** Current status summary; historical reports remain
-unchanged. Evidence labels follow `docs/ENGINEERING_GOVERNANCE.md` §6.
+**Current checkpoint: 14 December 2026.**
 
-## 1. Current state
+| Item | Evidence |
+|---|---|
+| Main and security upgrade | **VERIFIED.** Fetched `origin/main` at `cf7ec58`, the merge of [PR #20](https://github.com/haibt163/ciao-vietnam/pull/20). The manifest and lockfile pin Next.js and `eslint-config-next` to 16.4.6. |
+| Production | **VERIFIED.** The [Vercel status for the merged commit](https://github.com/haibt163/ciao-vietnam/commit/cf7ec58edeab2a02708d9a7f1114a4d9980aac3d) reports success. Chromium loaded [production](https://ciaovietnam.vercel.app) with HTTP 200 and observed Next.js 16.4.6 in the live client runtime and JavaScript. Vercel team access was denied, so the production alias-to-commit mapping remains **UNVERIFIED**. |
+| Local verification | **VERIFIED.** `npm run validate:images`, `npm run validate:content`, `npm run typecheck`, `npm run lint` and `npm run build` passed. `npm audit --omit=dev --audit-level=high` reported zero known production dependency advisories. |
+| Branch protection | **Owner decision.** On 14 December, the branch protection API returned `404 Branch not protected` and the rulesets list was empty. |
+| Governance | [Engineering Governance](ENGINEERING_GOVERNANCE.md) defines the Senior Engineer and Project Owner lanes and the recorded approval required before merging to `main`. |
+
+## Historical handover — 22 November 2026
+
+The evidence below was recorded in November. Current status is shown above.
+
+### 1. State recorded on 22 November
 
 | Item | State |
 |---|---|
@@ -18,7 +29,7 @@ unchanged. Evidence labels follow `docs/ENGINEERING_GOVERNANCE.md` §6.
 | GitHub branch protection | **VERIFIED:** none. `GET /repos/haibt163/ciao-vietnam/branches/main/protection` returns 404 "Branch not protected"; `GET /rulesets` returns `[]`. Direct pushes are technically possible; the pull-request rule is governance, not enforced by GitHub settings. |
 | Deployment | **VERIFIED:** production at https://ciaovietnam.vercel.app returns HTTP 200 from Vercel (`X-Vercel-Cache: HIT`, cache age about 7.7 days at check, 22 November 2026). The deployed commit and whether the PR #18 preview was visually inspected are **UNVERIFIED**. |
 
-## 2. Governance revision — 22 November 2026
+### 2. Governance revision — 22 November 2026
 
 - `docs/ENGINEERING_GOVERNANCE.md` is now the single source of truth: roles,
   two-lane/three-lane modes, the pull-request flow and the Owner approval gate.
@@ -33,7 +44,7 @@ unchanged. Evidence labels follow `docs/ENGINEERING_GOVERNANCE.md` §6.
   harness the Main Engineer role. The Owner may restore a restriction explicitly.
 - This revision is on branch `docs/governance-standard-2026-11` and is not merged.
 
-## 3. Completed media passes
+### 3. Completed media passes
 
 - **27 October 2026.** Both licensed guidebooks were read locally. 84 Lonely
   Planet photographs and 4 DK page crops replaced the scene artwork and five
@@ -53,7 +64,7 @@ unchanged. Evidence labels follow `docs/ENGINEERING_GOVERNANCE.md` §6.
 - Detail and per-asset credit remain in `docs/photo-selection.md`,
   `docs/sources.md` and `docs/illustrations.md`.
 
-## 4. Verification
+### 4. Verification
 
 **Last product verification (14 November 2026, PR #18, recorded then; not rerun
 for this docs branch):** `validate:images`, `validate:content`, `typecheck`,
@@ -70,7 +81,7 @@ advisory and passed on retry.
 | Markdown or link checker | **None configured.** `package.json` and `.github/workflows/` contain no Markdown lint or link check; ESLint does not cover `.md`. |
 | `typecheck`, `lint`, `build`, browser pass | Not run: no application code, content JSON or assets changed. |
 
-## 5. Risks and next steps
+### 5. Risks and next steps
 
 - **Next.js security advisory.** `main` pins Next.js 16.4.0. Branch
   `chore/nextjs-security-upgrade` upgrades to 16.4.6 but has no PR and also edits
@@ -93,7 +104,7 @@ advisory and passed on retry.
 - **Live checks.** Production responds, but real-device rendering, font loading
   and the deployed commit are **UNVERIFIED**.
 
-## 6. Resume sequence
+### 6. Resume sequence
 
 Read `docs/ENGINEERING_GOVERNANCE.md` → `AGENTS.md` → `AGENTS.project.md` → this
 file → `docs/illustrations.md`, `docs/photo-selection.md`, `docs/sources.md` →

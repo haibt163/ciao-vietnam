@@ -31,7 +31,7 @@ promotion campaign built by AI agents and a showcase of AI-built UI.
 Pinned. Do not upgrade or add dependencies without a short justification in the
 handoff.
 
-- Next.js 16.4.0 (App Router), React 19.3.0, TypeScript
+- Next.js (App Router), React, TypeScript. See `package.json` for version pins.
 - Tailwind CSS 4 (`@tailwindcss/turbopack`)
 - `motion` 14.0.0 (animation), `lucide-react` 1.52.0 (icons)
 - Fonts through `next/font/google`: Fraunces (display), Be Vietnam Pro (body),
@@ -242,7 +242,7 @@ run is UNVERIFIED.
 
 ## 15. Documentation Structure
 
-- `docs/ENGINEERING_GOVERNANCE.md` — roles, operating modes, approval and merge
+- `docs/ENGINEERING_GOVERNANCE.md` — roles, review, approval and merge
   gate (single source of truth)
 - `docs/AI_ENGINEERING_WORKFLOW.md` — session flow and handoff formats
 - `docs/HANDOVER.md` — current state, decisions, outstanding work
@@ -258,25 +258,21 @@ run is UNVERIFIED.
 
 ---
 
-## 16. Main Engineer
+## 16. Senior Engineer
 
-Any harness agent may serve as Main Engineer: OMP, Codex, Claude Code,
-Antigravity, or another harness the Owner assigns. The Project Owner chooses the
-operating mode per task (two lanes or three lanes) and may reassign roles at any
-time. Operating modes, role switching and the merge gate are defined only in
-`docs/ENGINEERING_GOVERNANCE.md`.
+Codex is the Senior Engineer and primary harness. The Project Owner retains
+final approval authority. See `docs/ENGINEERING_GOVERNANCE.md` for delegated
+authority and review.
 
 ---
 
 ## 17. Approval Boundary
 
-Project Owner defines task → Main Engineer implements on a sub-branch → pull
-request opened for tracking → Chief Engineer reviews and recommends (three-lane
-mode only) → Owner approves on record → Main Engineer or Owner merges to `main`.
-
-Chief Engineer review is advisory, not a merge gate. The Chief Engineer never
-merges. Passing tests do not authorize a merge. See
-`docs/ENGINEERING_GOVERNANCE.md` §3–§4.
+Work reaches `main` through a pull request from a dedicated sub-branch. The
+Owner must explicitly approve the merge on the pull request. Internal subagent
+review is part of engineering verification. ChatGPT advice is optional and
+report-based when requested by the Owner. See `docs/ENGINEERING_GOVERNANCE.md`
+§2–§4.
 
 ---
 

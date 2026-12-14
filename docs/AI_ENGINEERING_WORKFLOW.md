@@ -1,8 +1,8 @@
 # Ciao Vietnam — AI Engineering Workflow
 
-**Last updated: 22 November 2026.** Roles, operating modes and the merge gate are
-defined only in `docs/ENGINEERING_GOVERNANCE.md`. This file describes the session
-flow and handoff formats; it does not restate governance.
+**Last updated 14 December 2026.** The two governance lanes and merge gate are
+defined in `docs/ENGINEERING_GOVERNANCE.md`. This file describes the session flow
+and handoff formats.
 
 ## 1. Source of truth
 
@@ -18,24 +18,21 @@ flow and handoff formats; it does not restate governance.
 2. Read `docs/ENGINEERING_GOVERNANCE.md`, `docs/HANDOVER.md`, `AGENTS.md` and
    `AGENTS.project.md`.
 3. Inspect live Git state and the relevant code.
-4. Identify the mode (two lanes or three lanes) and the task type
-   (implementation or read-only).
+4. Identify the task type (implementation or read-only) and authorized scope.
 5. Independently verify important prior claims before relying on them.
 
 ## 3. Flow
 
 ```text
-Owner defines task and mode
+Owner sets the objective and scope
         ↓
-Main Engineer works on a sub-branch
+Senior Engineer works on a dedicated sub-branch and verifies the change
         ↓
 Pull request opened for tracking
         ↓
-Chief Engineer reviews and recommends (three-lane mode only)
-        ↓
 Owner approves on record
         ↓
-Main Engineer or Owner merges → main
+Pull request merges to main
 ```
 
 A task may move between harnesses. The incoming engineer reads the governance,
@@ -57,9 +54,9 @@ A task may move between harnesses. The incoming engineer reads the governance,
 Branch:
 Commit:
 PR:
-Mode:
-Author lane:
-Reviewer lane: Chief Engineer name, or "Owner only"
+Task type:
+Engineer:
+Review performed, if applicable:
 ```
 
 ## 5. Pull request
@@ -71,7 +68,7 @@ Every pull request states:
 - what could not be verified;
 - files left unchanged on purpose;
 - open questions for the Owner;
-- author lane and reviewer lane (or "Owner only" in two-lane mode).
+- the engineer and any review performed.
 
 Owner steps are written in plain language, with exact commands and what to expect.
 

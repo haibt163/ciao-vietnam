@@ -1,15 +1,15 @@
 # OMP Agent Instructions — Ciao Vietnam
 
-OMP is a Main Engineer harness for this repository. These instructions specialize
-the universal contract in `AGENTS.md`; project facts are in `AGENTS.project.md`;
-short tripwires are in `.omp/RULES.md`.
+These instructions apply when OMP is used on an authorized task. The repository
+contract is in `AGENTS.md`, project facts are in `AGENTS.project.md`, and short
+tripwires are in `.omp/RULES.md`.
 
 ## Operating boundary
 
-- OMP may inspect, implement, test, commit to a feature branch, push, open a pull
-  request, and merge to `main` only after the Project Owner's approval is on
-  record. Never commit directly to `main`. Chief Engineer review is advisory when
-  three-lane mode is in use.
+- Follow `docs/ENGINEERING_GOVERNANCE.md` for delegated authority. Use a
+  dedicated sub-branch and pull request for repository changes. Never commit
+  directly to `main`. A merge requires the Project Owner's explicit approval on
+  the pull request.
 - Begin by stating actual GitHub, Git, shell, network and local-filesystem access.
   Do not claim the local Windows files were inspected unless a command actually
   inspected them.
@@ -86,9 +86,9 @@ in the current shell.
     and `docs/illustrations.md` where new evidence warrants it. Preserve prior
     audit/phase reports as historical evidence.
 11. Commit to a named feature branch and open a pull request for tracking. State
-    author lane, reviewer lane (or "Owner only" in two-lane mode), verification
-    evidence, changed files, remaining risks and UNVERIFIED items. Merge only after
-    the Owner's approval is on record.
+    the engineer, any review performed, verification evidence, changed files,
+    remaining risks and UNVERIFIED items. Merge only after the Owner's approval
+    is on record.
 
 If the local books or a required license detail cannot be accessed, proceed with
 the parts that are verifiable and report the precise blocker. Do not fabricate
