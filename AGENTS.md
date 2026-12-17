@@ -5,16 +5,13 @@
 This file defines the repository-wide contract for AI and human engineering
 agents working on Ciao Vietnam.
 
-It is harness-neutral.
-
 Project-specific engineering rules belong in `AGENTS.project.md`.
 Roles, lanes, review and merge rules belong in `docs/ENGINEERING_GOVERNANCE.md`.
 The current state of the project belongs in `docs/HANDOVER.md`.
 Detailed procedures and historical evidence remain under `docs/`.
 
-Any harness agent may serve as Main Engineer. The Project Owner holds merge
-approval. Chief Engineer review is advisory. Roles, operating modes and the merge
-gate are defined only in `docs/ENGINEERING_GOVERNANCE.md`.
+Codex is the Senior Engineer. The Project Owner holds merge approval. The
+two-lane model and review rules are defined in `docs/ENGINEERING_GOVERNANCE.md`.
 
 ---
 
@@ -51,8 +48,8 @@ State:
 
 Modify only the files and surfaces necessary for the authorized task.
 
-Use an isolated feature branch or worktree when parallel development could
-conflict.
+Use a dedicated sub-branch for repository changes. Use isolated worktrees for
+parallel edits.
 
 ---
 
@@ -169,9 +166,9 @@ reporting session is UNVERIFIED.
 Every change goes through a pull request from a sub-branch. Do not commit
 directly to `main`.
 
-Any harness agent may serve as Main Engineer and may merge to `main`, but only
-after the Project Owner's approval is on record. Chief Engineer review is
-advisory input, not a merge gate. The authoritative definition is
+The Senior Engineer may investigate, implement, test, commit to sub-branches,
+push, and open pull requests within authorized scope. A merge to `main`
+requires the Project Owner's explicit approval on the pull request. See
 `docs/ENGINEERING_GOVERNANCE.md`.
 
 Passing tests do not authorize a merge.
